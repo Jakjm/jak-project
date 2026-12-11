@@ -554,6 +554,14 @@ void render_game_frame(int game_width,
       g_gfx_data->ogl_renderer.render(DmaFollower(chain.data.data(), chain.start_offset), options,
                                       movie_frame, movie_caption_chain);
     } else {
+      if (g_game_version == GameVersion::JakX) {
+        options.game_res_w = window_fb_width;
+        options.game_res_h = window_fb_height;
+        options.window_framebuffer_width = window_fb_width;
+        options.window_framebuffer_height = window_fb_height;
+        options.draw_region_width = window_fb_width;
+        options.draw_region_height = window_fb_height;
+      }
       auto p = scoped_prof("ogl-render");
       g_gfx_data->ogl_renderer.render(DmaFollower(g_gfx_data->dma_copier.get_last_input_data(),
                                                   g_gfx_data->dma_copier.get_last_input_offset()),
